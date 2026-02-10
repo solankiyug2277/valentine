@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Reel ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:system-ui, Arial, sans-serif;
+}
+
+html, body{
+    height:100%;
+}
+
+body{
+    background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+    user-select:none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Slides */
+.slide{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.5s ease;
+}
+
+.slide.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+h1{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:18px;
+}
+
+.heart{
+    font-size:70px;
+    animation:beat 1s infinite;
+    margin-bottom:20px;
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+}
+
+.tap{
+    position:fixed;
+    bottom:20px;
+    width:100%;
+    text-align:center;
+    font-size:14px;
+    opacity:0.85;
+}
+
+/* Floating hearts */
+.floating-heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp linear infinite;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-120vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide active">
+    <div class="heart">❤️</div>
+    <h1>Hey bacchhaaa!!! 😊</h1>
+    <p>Tap anywhere</p>
+</div>
+
+<div class="slide">
+    <h1>I have something to say…</h1>
+    <p>Just feel it 💌</p>
+</div>
+
+<div class="slide">
+    <h1>You make my days better 🌸</h1>
+    <p>Without even trying</p>
+</div>
+
+<div class="slide">
+    <h1>Your smile?</h1>
+    <p>My favorite view 😌</p>
+</div>
+
+<div class="slide">
+    <div class="heart">💖</div>
+    <h1>Happy Valentine’s Day My Love of the life!!</h1>
+    <p>You're so much special ❤️</p>
+</div>
+
+<div class="tap">👆 Tap anywhere</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+let locked = false;
+
+/* SINGLE SAFE FUNCTION */
+function goNext(){
+    if(locked) return;
+    locked = true;
+
+    slides[current].classList.remove("active");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+
+    setTimeout(()=>locked=false, 350);
+}
+
+/* ✅ WHATSAPP ANDROID + iOS SAFE EVENTS */
+document.addEventListener("touchend", goNext, {passive:true});
+document.addEventListener("click", goNext);
+
+/* Heart rain */
+setInterval(()=>{
+    const h = document.createElement("div");
+    h.className = "floating-heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (14 + Math.random()*20) + "px";
+    h.style.animationDuration = (4 + Math.random()*4) + "s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+},350);
+</script>
+
+</body>
+</html>
+
+
+
